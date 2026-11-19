@@ -34,6 +34,7 @@ class DatabaseSeeder extends Seeder
             TechnologySeeder::class,
             ProjectSeeder::class,
             ProjectRandomSeeder::class,
+            ContactSeeder::class,
         ]);
     }
 }

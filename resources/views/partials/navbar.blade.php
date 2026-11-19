@@ -12,10 +12,12 @@
             'education' => 'Education',
             'projects.index' => 'Projects',
             'portfolio.index' => 'Portfolio',
+            'contact' => 'Kontak',
             'pertemuan8.index' => 'Lab 08',
             'pertemuan9.index' => 'Lab 09',
             'pertemuan-10' => 'Pertemuan 10',
             'pertemuan-11' => 'Pertemuan 11',
+            'pertemuan-12' => 'Pertemuan 12',
             ];
             @endphp
 
@@ -43,6 +45,11 @@
             <a href="{{ route('skills.index') }}"
                 class="rounded-md px-3 py-1.5 transition {{ request()->routeIs('skills.*') ? 'bg-zinc-900 text-white' : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900' }}">
                 Skill
+            </a>
+
+            <a href="{{ route('contacts.index') }}"
+                class="rounded-md px-3 py-1.5 transition {{ request()->routeIs('contacts.*') ? 'bg-zinc-900 text-white' : 'text-zinc-600 hover:bg-zinc-100 hover:text-zinc-900' }}">
+                Pesan
             </a>
 
             {{-- Latihan: nama user yang login, sekaligus tautan ke halaman profil. --}}

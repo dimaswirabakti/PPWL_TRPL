@@ -20,6 +20,11 @@
                     class="py-2 {{ request()->routeIs('portfolio.*') ? 'font-medium text-lab-ink' : 'text-lab-muted transition hover:text-lab-ink' }}">
                     Portfolio
                 </a>
+                {{-- Pertemuan 12: form contact publik. --}}
+                <a href="{{ route('contact') }}"
+                    class="py-2 {{ request()->routeIs('contact') ? 'font-medium text-lab-ink' : 'text-lab-muted transition hover:text-lab-ink' }}">
+                    Kontak
+                </a>
 
                 {{-- Pertemuan 10: Dashboard hanya muncul untuk user yang login. --}}
                 @auth
@@ -30,6 +35,11 @@
                     <a href="{{ route('skills.index') }}"
                         class="py-2 {{ request()->routeIs('skills.*') ? 'font-medium text-lab-ink' : 'text-lab-muted transition hover:text-lab-ink' }}">
                         Skill
+                    </a>
+                    {{-- Pertemuan 12: kotak masuk pesan contact. --}}
+                    <a href="{{ route('contacts.index') }}"
+                        class="py-2 {{ request()->routeIs('contacts.*') ? 'font-medium text-lab-ink' : 'text-lab-muted transition hover:text-lab-ink' }}">
+                        Pesan
                     </a>
                 @endauth
 
