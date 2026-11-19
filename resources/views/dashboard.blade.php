@@ -20,13 +20,16 @@
     {{-- ================= ANGKA RINGKASAN ================= --}}
     {{-- Titik dua pada :value artinya isinya variabel PHP, bukan teks biasa. --}}
     <section class="mt-16" aria-label="Ringkasan data">
-        <dl class="grid grid-cols-2 gap-x-8 gap-y-8 border-t-[3px] border-double border-lab-ink pt-6 md:grid-cols-3">
+        <dl class="grid grid-cols-2 gap-x-8 gap-y-8 border-t-[3px] border-double border-lab-ink pt-6 md:grid-cols-4">
             <x-stat-card label="Projects" :value="$totalProjects" color="text-lab-accent" />
             <x-stat-card label="Published" :value="$publishedProjects" />
             <x-stat-card label="Draft" :value="$draftProjects" />
             <x-stat-card label="Categories" :value="$totalCategories" />
             <x-stat-card label="Technologies" :value="$totalTechnologies" />
             <x-stat-card label="Skills" :value="$totalSkills" />
+            {{-- Pertemuan 12: pesan dari form contact --}}
+            <x-stat-card label="Messages" :value="$totalMessages" />
+            <x-stat-card label="Belum dibaca" :value="$unreadMessages" color="text-lab-accent" />
         </dl>
     </section>
 

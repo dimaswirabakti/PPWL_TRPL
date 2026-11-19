@@ -59,6 +59,10 @@
                     class="py-2 {{ request()->routeIs('pertemuan-11') ? 'font-medium text-lab-ink' : 'text-lab-muted transition hover:text-lab-ink' }}">
                     Lab 11
                 </a>
+                <a href="{{ route('pertemuan-12') }}"
+                    class="py-2 {{ request()->routeIs('pertemuan-12') ? 'font-medium text-lab-ink' : 'text-lab-muted transition hover:text-lab-ink' }}">
+                    Lab 12
+                </a>
 
                 {{-- Pertemuan 9: tamu melihat "Masuk", user yang login melihat "Keluar".
                      Logout wajib POST + @csrf, bukan link biasa. --}}

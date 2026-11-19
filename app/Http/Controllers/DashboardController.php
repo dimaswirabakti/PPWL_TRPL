@@ -3,6 +3,7 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Contact;
 use App\Models\Project;
 use App\Models\Skill;
 use App\Models\Technology;
@@ -19,6 +20,9 @@ class DashboardController extends Controller
             'totalCategories' => Category::count(),
             'totalTechnologies' => Technology::count(),
             'totalSkills' => Skill::count(),
+            // Pertemuan 12: jumlah pesan dari form contact
+            'totalMessages' => Contact::count(),
+            'unreadMessages' => Contact::where('is_read', false)->count(),
             'latestProjects' => Project::with('category')->latest()->take(5)->get(),
             // Latihan: 5 skill yang paling banyak dipakai project
             'topSkills' => Skill::withCount('projects')
