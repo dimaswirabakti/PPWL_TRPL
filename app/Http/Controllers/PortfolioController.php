@@ -3,10 +3,14 @@
 namespace App\Http\Controllers;
 
 use App\Models\Category;
+use App\Models\Education;
+use App\Models\Experience;
 use App\Models\Project;
+use App\Models\Skill;
 use App\Models\Technology;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\View\View;
 
 class PortfolioController extends Controller
@@ -23,6 +27,47 @@ class PortfolioController extends Controller
     private const SORT_ALIASES = ['az' => 'judul'];
 
     private const PER_PAGE = 9;
+
+    /**
+     * Pertemuan 13: Home membaca project unggulan dan skill dari cache.
+     * portfolio.featured dihapus oleh ProjectController, portfolio.skills oleh SkillController@update.
+     */
+    public function home(): View
+    {
+        $featuredProjects = Cache::remember('portfolio.featured', 1800, function () {
+            return Project::with('category')->published()->where('is_featured', true)->latest()->take(6)->get();
+        });
+
+        $skills = Cache::remember('portfolio.skills', 3600, function () {
+            return Skill::orderBy('name')->get();
+        });
+
+        return view('home', compact('featuredProjects', 'skills'));
+    }
+
+    /**
+     * Pertemuan 13: daftar pengalaman dari cache, dihapus oleh ExperienceController.
+     */
+    public function about(): View
+    {
+        $experiences = Cache::remember('portfolio.experiences', 3600, function () {
+            return Experience::orderByDesc('start_date')->orderByDesc('id')->get();
+        });
+
+        return view('about', compact('experiences'));
+    }
+
+    /**
+     * Pertemuan 13: riwayat pendidikan dari cache, dihapus oleh EducationController.
+     */
+    public function education(): View
+    {
+        $educations = Cache::remember('portfolio.educations', 3600, function () {
+            return Education::orderByDesc('start_year')->orderByDesc('id')->get();
+        });
+
+        return view('education', compact('educations'));
+    }
 
     /**
      * Halaman publik: hanya project berstatus published.
@@ -60,8 +105,15 @@ class PortfolioController extends Controller
             // search, category, technology, dan sort ikut terbawa ke link halaman berikutnya
             ->withQueryString();
 
-        $categories = Category::orderBy('name')->get();
-        $technologies = Technology::orderBy('name')->get();
+        // Pertemuan 13: hanya isi dropdown yang di-cache; hasil search, filter, sort, dan pagination di atas tetap dinamis.
+        // Belum ada CRUD kategori dan technology, jadi kedua key ini hanya berakhir lewat TTL,
+        // tombol "Bersihkan cache portfolio" di dashboard, atau migrate:fresh.
+        $categories = Cache::remember('portfolio.categories', 3600, function () {
+            return Category::orderBy('name')->get();
+        });
+        $technologies = Cache::remember('portfolio.technologies', 3600, function () {
+            return Technology::orderBy('name')->get();
+        });
         $sortOptions = self::SORT_OPTIONS;
 
         // Tombol Reset hanya muncul jika ada filter yang sedang aktif

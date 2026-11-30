@@ -18,6 +18,7 @@
             'pertemuan-10' => 'Pertemuan 10',
             'pertemuan-11' => 'Pertemuan 11',
             'pertemuan-12' => 'Pertemuan 12',
+            'pertemuan-13' => 'Pertemuan 13',
             ];
             @endphp
 

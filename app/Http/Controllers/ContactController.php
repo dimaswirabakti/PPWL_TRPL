@@ -2,6 +2,7 @@
 
 namespace App\Http\Controllers;
 
+use App\Jobs\SendContactNotification;
 use App\Models\Contact;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -43,7 +44,10 @@ class ContactController extends Controller
         ]);
 
         // Hanya field yang lolos validasi yang disimpan; is_read memakai default false
-        Contact::create($validated);
+        $contact = Contact::create($validated);
+
+        // Pertemuan 13: notifikasi masuk antrean; respons tidak menunggu job selesai
+        SendContactNotification::dispatch($contact);
 
         return back()->with('success', 'Pesan berhasil dikirim. Terima kasih!');
     }

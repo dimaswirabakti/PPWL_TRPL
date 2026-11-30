@@ -8,6 +8,7 @@ use App\Models\Skill;
 use App\Models\Technology;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 use Illuminate\Validation\Rule;
@@ -68,6 +69,9 @@ class ProjectController extends Controller
         $project->skills()->sync($request->input('skills', []));
         $project->technologies()->sync($request->input('technologies', []));
 
+        // Pertemuan 13: Home membaca project unggulan dari cache, jadi cache dihapus setelah data tersimpan
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('projects.index')
             ->with('success', 'Proyek berhasil ditambahkan.');
     }
@@ -107,6 +111,8 @@ class ProjectController extends Controller
             Storage::disk('public')->delete($oldThumbnail);
         }
 
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('projects.index')
             ->with('success', 'Proyek berhasil diperbarui.');
     }
@@ -115,6 +121,8 @@ class ProjectController extends Controller
     {
         $project = Project::findOrFail($id);
         $project->delete(); // soft delete: mengisi kolom deleted_at, file tetap disimpan
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('projects.index')
             ->with('success', 'Proyek dipindahkan ke Trash.');
@@ -138,6 +146,8 @@ class ProjectController extends Controller
         $project = Project::onlyTrashed()->findOrFail($id);
         $project->restore();
 
+        Cache::forget('portfolio.featured');
+
         return redirect()->route('projects.trash')
             ->with('success', 'Proyek berhasil dipulihkan.');
     }
@@ -159,6 +169,8 @@ class ProjectController extends Controller
         Storage::disk('public')->deleteDirectory("gallery/{$project->id}");
 
         $project->forceDelete();
+
+        Cache::forget('portfolio.featured');
 
         return redirect()->route('projects.trash')
             ->with('success', 'Proyek dihapus permanen.');

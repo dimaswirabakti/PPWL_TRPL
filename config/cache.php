@@ -1,5 +1,12 @@
 <?php
 
+use App\Models\Category;
+use App\Models\Education;
+use App\Models\Experience;
+use App\Models\Project;
+use App\Models\Skill;
+use App\Models\Technology;
+use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Support\Str;
 
 return [
@@ -131,6 +138,15 @@ return [
     |
     */
 
-    'serializable_classes' => false,
+    // Pertemuan 13: cache portfolio menyimpan koleksi Eloquent, jadi hanya kelas ini yang diizinkan
+    'serializable_classes' => [
+        Collection::class,
+        Project::class,
+        Category::class,
+        Skill::class,
+        Technology::class,
+        Experience::class,
+        Education::class,
+    ],
 
 ];

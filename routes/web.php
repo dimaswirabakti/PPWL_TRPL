@@ -3,9 +3,12 @@
 use App\Http\Controllers\ContactAdminController;
 use App\Http\Controllers\ContactController;
 use App\Http\Controllers\DashboardController;
+use App\Http\Controllers\EducationController;
+use App\Http\Controllers\ExperienceController;
 use App\Http\Controllers\Pertemuan10Controller;
 use App\Http\Controllers\Pertemuan11Controller;
 use App\Http\Controllers\Pertemuan12Controller;
+use App\Http\Controllers\Pertemuan13Controller;
 use App\Http\Controllers\Pertemuan8Controller;
 use App\Http\Controllers\Pertemuan9Controller;
 use App\Http\Controllers\PortfolioController;
@@ -15,15 +18,19 @@ use App\Http\Controllers\SkillController;
 use Illuminate\Support\Facades\Route;
 
 // Publik
-Route::get('/', fn () => view('home'))->name('home');
-Route::get('/about', fn () => view('about'))->name('about');
-Route::get('/education', fn () => view('education'))->name('education');
+// Pertemuan 13: Home, About, dan Education membaca data dari cache lewat PortfolioController
+Route::get('/', [PortfolioController::class, 'home'])->name('home');
+Route::get('/about', [PortfolioController::class, 'about'])->name('about');
+Route::get('/education', [PortfolioController::class, 'education'])->name('education');
 
 Route::get('pertemuan-8', [Pertemuan8Controller::class, 'index'])->name('pertemuan8.index');
 Route::get('pertemuan-9', [Pertemuan9Controller::class, 'index'])->name('pertemuan9.index');
 Route::get('pertemuan-10', [Pertemuan10Controller::class, 'index'])->name('pertemuan-10');
 Route::get('pertemuan-11', [Pertemuan11Controller::class, 'index'])->name('pertemuan-11');
 Route::get('pertemuan-12', [Pertemuan12Controller::class, 'index'])->name('pertemuan-12');
+
+// Pertemuan 13: halaman ringkasan cache dan queue
+Route::get('pertemuan-13', [Pertemuan13Controller::class, 'index'])->name('pertemuan-13');
 
 // Pertemuan 10: portfolio publik, hanya project published
 // Pertemuan 11: daftar mendukung search/filter/sort, detail memakai slug (bukan ID)
@@ -38,6 +45,10 @@ Route::post('contact', [ContactController::class, 'store'])->middleware('throttl
 // Semua route projects dikunci, user yang membukanya dialihkan ke /login.
 Route::middleware('auth')->group(function () {
     Route::get('dashboard', [DashboardController::class, 'index'])->name('dashboard');
+
+    // Pertemuan 13: tombol dashboard, hanya menghapus key cache portfolio.*
+    Route::post('dashboard/cache/clear', [DashboardController::class, 'clearCache'])->name('dashboard.cache.clear');
+
     Route::get('profile-saya', fn () => view('profile-saya'))->name('profile-saya');
     Route::get('projects/trash', [ProjectController::class, 'trash'])->name('projects.trash');
     Route::patch('projects/{id}/restore', [ProjectController::class, 'restore'])->name('projects.restore');
@@ -58,6 +69,10 @@ Route::middleware('auth')->group(function () {
     // Pertemuan 12: kotak masuk pesan dari form contact
     Route::get('contacts', [ContactAdminController::class, 'index'])->name('contacts.index');
     Route::get('contacts/{contact}', [ContactAdminController::class, 'show'])->name('contacts.show');
+
+    // Pertemuan 13: kelola data halaman /about dan /education (tanpa halaman show)
+    Route::resource('experiences', ExperienceController::class)->except('show');
+    Route::resource('educations', EducationController::class)->except('show');
 });
 
 // Login + admin

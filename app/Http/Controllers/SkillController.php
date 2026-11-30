@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Models\Skill;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Cache;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -40,6 +41,9 @@ class SkillController extends Controller
         ]);
 
         $skill->update($validated);
+
+        // Pertemuan 13: daftar skill di Home berasal dari cache portfolio.skills
+        Cache::forget('portfolio.skills');
 
         return redirect()->route('skills.index')
             ->with('success', 'Skill berhasil diperbarui.');

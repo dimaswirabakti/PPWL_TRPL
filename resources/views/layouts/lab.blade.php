@@ -20,6 +20,15 @@
                     class="py-2 {{ request()->routeIs('portfolio.*') ? 'font-medium text-lab-ink' : 'text-lab-muted transition hover:text-lab-ink' }}">
                     Portfolio
                 </a>
+                {{-- Pertemuan 13: halaman publik dari database lewat cache. --}}
+                <a href="{{ route('about') }}"
+                    class="py-2 {{ request()->routeIs('about') ? 'font-medium text-lab-ink' : 'text-lab-muted transition hover:text-lab-ink' }}">
+                    About
+                </a>
+                <a href="{{ route('education') }}"
+                    class="py-2 {{ request()->routeIs('education') ? 'font-medium text-lab-ink' : 'text-lab-muted transition hover:text-lab-ink' }}">
+                    Education
+                </a>
                 {{-- Pertemuan 12: form contact publik. --}}
                 <a href="{{ route('contact') }}"
                     class="py-2 {{ request()->routeIs('contact') ? 'font-medium text-lab-ink' : 'text-lab-muted transition hover:text-lab-ink' }}">
@@ -62,6 +71,10 @@
                 <a href="{{ route('pertemuan-12') }}"
                     class="py-2 {{ request()->routeIs('pertemuan-12') ? 'font-medium text-lab-ink' : 'text-lab-muted transition hover:text-lab-ink' }}">
                     Lab 12
+                </a>
+                <a href="{{ route('pertemuan-13') }}"
+                    class="py-2 {{ request()->routeIs('pertemuan-13') ? 'font-medium text-lab-ink' : 'text-lab-muted transition hover:text-lab-ink' }}">
+                    Lab 13
                 </a>
 
                 {{-- Pertemuan 9: tamu melihat "Masuk", user yang login melihat "Keluar".

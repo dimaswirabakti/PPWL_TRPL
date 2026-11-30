@@ -35,6 +35,9 @@ class DatabaseSeeder extends Seeder
             ProjectSeeder::class,
             ProjectRandomSeeder::class,
             ContactSeeder::class,
+            // Pertemuan 13: data halaman /about dan /education
+            ExperienceSeeder::class,
+            EducationSeeder::class,
         ]);
     }
 }
